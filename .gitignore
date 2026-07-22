@@ -1,6 +1,9 @@
 .vscode/*
 !.vscode/extensions.json
 node_modules/
+cache/
+sessions/
+memory/
 /test-results/
 /playwright-report/
 /blob-report/

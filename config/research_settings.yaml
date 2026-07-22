@@ -1,0 +1,58 @@
+llm:
+  default_model: "deepseek-v4-flash"
+  side_query_model: "deepseek-v4-flash"
+  fallback_model: "deepseek-v4-flash"
+  max_tokens: 8192
+  base_url: "https://api.deepseek.com"
+  side_query_base_url: ""
+  api_key: ""
+  max_retries: 3
+  retry_base_delay_ms: 500
+  stream: true
+
+limits:
+  max_turns: 40
+  max_search: 30
+  max_fetch: 30
+  compact_threshold_tokens: 80000
+  rate_limit_per_domain: 30
+
+tools:
+  cache_dir: "./cache"
+  searxng_url: "http://127.0.0.1:8081"
+  searxng_engines: "baidu,sogou,bing"
+  searxng_language: "auto"
+  web_search_default_results: 10
+  web_search_max_results: 20
+  academic_search_default_results: 5
+  academic_search_max_results: 10
+  news_search_default_results: 5
+  news_search_max_results: 10
+  news_search_default_days_back: 7
+  news_search_max_days_back: 30
+  searxng_news_engines: ""
+  max_result_size_chars: 20000
+  http_timeout: 30
+  jina_timeout: 60
+  content_extraction_threshold: 15000
+
+hooks:
+  min_citations: 2
+  min_domains: 2
+  min_answer_chars: 200
+
+memory:
+  enabled: false
+  base_dir: "./memory"
+  max_relevant_memories: 5
+
+skills:
+  enabled: false
+  dirs: ["./skills"]
+  listing_max_chars: 8000
+  max_skill_chars: 50000
+  script_timeout_seconds: 30
+  script_max_output_chars: 20000
+
+sessions:
+  base_dir: "./sessions"

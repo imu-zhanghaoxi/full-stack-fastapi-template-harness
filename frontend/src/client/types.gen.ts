@@ -52,6 +52,52 @@ export type PrivateUserCreate = {
     is_verified?: boolean;
 };
 
+export type ResearchConfig = {
+    memory_enabled: boolean;
+    skills_enabled: boolean;
+    skills_count: number;
+};
+
+export type ResearchExportRequest = {
+    markdown: string;
+    title?: (string | null);
+};
+
+export type ResearchHealth = {
+    status: string;
+    model: string;
+    tools: Array<(string)>;
+    hooks: Array<(string)>;
+    memory_enabled: boolean;
+    skills_enabled: boolean;
+};
+
+export type ResearchSessionPublic = {
+    title: string;
+    final_answer?: (string | null);
+    turn_count?: number;
+    plan_findings?: (string | null);
+    id: string;
+    owner_id: string;
+    citations?: Array<{
+        [key: string]: unknown;
+    }>;
+    turns?: Array<{
+        [key: string]: unknown;
+    }>;
+    created_at?: (string | null);
+    updated_at?: (string | null);
+};
+
+export type ResearchSessionsPublic = {
+    data: Array<ResearchSessionPublic>;
+    count: number;
+};
+
+export type ResearchSessionUpdate = {
+    title: string;
+};
+
 export type Token = {
     access_token: string;
     token_type?: string;
@@ -176,6 +222,45 @@ export type PrivateCreateUserData = {
 };
 
 export type PrivateCreateUserResponse = (UserPublic);
+
+export type ResearchResearchHealthResponse = (ResearchHealth);
+
+export type ResearchResearchConfigResponse = (ResearchConfig);
+
+export type ResearchListSessionsData = {
+    limit?: number;
+    q?: (string | null);
+    skip?: number;
+};
+
+export type ResearchListSessionsResponse = (ResearchSessionsPublic);
+
+export type ResearchUpdateSessionData = {
+    requestBody: ResearchSessionUpdate;
+    sessionId: string;
+};
+
+export type ResearchUpdateSessionResponse = (ResearchSessionPublic);
+
+export type ResearchReadSessionData = {
+    sessionId: string;
+};
+
+export type ResearchReadSessionResponse = (ResearchSessionPublic);
+
+export type ResearchRemoveSessionData = {
+    sessionId: string;
+};
+
+export type ResearchRemoveSessionResponse = ({
+    [key: string]: (boolean);
+});
+
+export type ResearchExportDocxData = {
+    requestBody: ResearchExportRequest;
+};
+
+export type ResearchExportDocxResponse = ((Blob | File));
 
 export type UsersReadUsersData = {
     limit?: number;

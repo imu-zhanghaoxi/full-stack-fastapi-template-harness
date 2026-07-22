@@ -56,7 +56,10 @@ class User(UserBase, table=True):
         default_factory=get_datetime_utc,
         sa_type=DateTime(timezone=True),  # type: ignore
     )
-    items: list[Item] = Relationship(back_populates="owner", cascade_delete=True)
+    items: list["Item"] = Relationship(back_populates="owner", cascade_delete=True)
+    research_sessions: list["ResearchSession"] = Relationship(
+        back_populates="owner", cascade_delete=True
+    )
 
 
 # Properties to return via API, id is always required
@@ -110,6 +113,54 @@ class ItemPublic(ItemBase):
 class ItemsPublic(SQLModel):
     data: list[ItemPublic]
     count: int
+
+
+class ResearchSessionBase(SQLModel):
+    title: str = Field(max_length=255)
+    final_answer: str | None = Field(default=None)
+    turn_count: int = 0
+    plan_findings: str | None = None
+
+
+class ResearchSession(ResearchSessionBase, table=True):
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    owner_id: uuid.UUID = Field(
+        foreign_key="user.id", nullable=False, ondelete="CASCADE"
+    )
+    turns_json: str = Field(default="[]")
+    citations_json: str | None = None
+    created_at: datetime | None = Field(
+        default_factory=get_datetime_utc,
+        sa_type=DateTime(timezone=True),  # type: ignore
+    )
+    updated_at: datetime | None = Field(
+        default_factory=get_datetime_utc,
+        sa_type=DateTime(timezone=True),  # type: ignore
+    )
+    owner: User | None = Relationship(back_populates="research_sessions")
+
+
+class ResearchSessionPublic(ResearchSessionBase):
+    id: uuid.UUID
+    owner_id: uuid.UUID
+    citations: list[dict] = Field(default_factory=list)
+    turns: list[dict] = Field(default_factory=list)
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
+
+
+class ResearchSessionsPublic(SQLModel):
+    data: list[ResearchSessionPublic]
+    count: int
+
+
+class ResearchSessionUpdate(SQLModel):
+    title: str = Field(min_length=1, max_length=255)
+
+
+class ResearchExportRequest(SQLModel):
+    markdown: str = Field(min_length=1, max_length=500_000)
+    title: str | None = Field(default=None, max_length=255)
 
 
 # Generic message
