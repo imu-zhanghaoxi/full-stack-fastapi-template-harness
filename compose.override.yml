@@ -78,14 +78,33 @@ services:
             - .venv
         - path: ./backend/pyproject.toml
           action: rebuild
-    # TODO: remove once coverage is done locally
+    depends_on:
+      searxng:
+        condition: service_healthy
     volumes:
       - ./backend/htmlcov:/app/backend/htmlcov
+      - ./cache:/app/cache
+      - ./sessions:/app/sessions
     environment:
       SMTP_HOST: "mailcatcher"
       SMTP_PORT: "1025"
       SMTP_TLS: "false"
       EMAILS_FROM_EMAIL: "noreply@example.com"
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      SEARXNG_URL: http://searxng:8080
+      RESEARCH_SETTINGS_PATH: config/research_settings.yaml
+      RESEARCH_CACHE_DIR: /app/cache
+      RESEARCH_SESSIONS_DIR: /app/sessions
+      RESEARCH_MEMORY_ENABLED: ${RESEARCH_MEMORY_ENABLED:-false}
+      RESEARCH_SKILLS_ENABLED: ${RESEARCH_SKILLS_ENABLED:-false}
+
+  searxng:
+    restart: "no"
+    ports:
+      - "8081:8080"
+
+  searxng-valkey:
+    restart: "no"
 
   mailcatcher:
     image: schickling/mailcatcher

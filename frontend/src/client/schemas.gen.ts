@@ -251,6 +251,213 @@ export const PrivateUserCreateSchema = {
     title: 'PrivateUserCreate'
 } as const;
 
+export const ResearchConfigSchema = {
+    properties: {
+        memory_enabled: {
+            type: 'boolean',
+            title: 'Memory Enabled'
+        },
+        skills_enabled: {
+            type: 'boolean',
+            title: 'Skills Enabled'
+        },
+        skills_count: {
+            type: 'integer',
+            title: 'Skills Count'
+        }
+    },
+    type: 'object',
+    required: ['memory_enabled', 'skills_enabled', 'skills_count'],
+    title: 'ResearchConfig'
+} as const;
+
+export const ResearchExportRequestSchema = {
+    properties: {
+        markdown: {
+            type: 'string',
+            maxLength: 500000,
+            minLength: 1,
+            title: 'Markdown'
+        },
+        title: {
+            anyOf: [
+                {
+                    type: 'string',
+                    maxLength: 255
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Title'
+        }
+    },
+    type: 'object',
+    required: ['markdown'],
+    title: 'ResearchExportRequest'
+} as const;
+
+export const ResearchHealthSchema = {
+    properties: {
+        status: {
+            type: 'string',
+            title: 'Status'
+        },
+        model: {
+            type: 'string',
+            title: 'Model'
+        },
+        tools: {
+            items: {
+                type: 'string'
+            },
+            type: 'array',
+            title: 'Tools'
+        },
+        hooks: {
+            items: {
+                type: 'string'
+            },
+            type: 'array',
+            title: 'Hooks'
+        },
+        memory_enabled: {
+            type: 'boolean',
+            title: 'Memory Enabled'
+        },
+        skills_enabled: {
+            type: 'boolean',
+            title: 'Skills Enabled'
+        }
+    },
+    type: 'object',
+    required: ['status', 'model', 'tools', 'hooks', 'memory_enabled', 'skills_enabled'],
+    title: 'ResearchHealth'
+} as const;
+
+export const ResearchSessionPublicSchema = {
+    properties: {
+        title: {
+            type: 'string',
+            maxLength: 255,
+            title: 'Title'
+        },
+        final_answer: {
+            anyOf: [
+                {
+                    type: 'string'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Final Answer'
+        },
+        turn_count: {
+            type: 'integer',
+            title: 'Turn Count',
+            default: 0
+        },
+        plan_findings: {
+            anyOf: [
+                {
+                    type: 'string'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Plan Findings'
+        },
+        id: {
+            type: 'string',
+            format: 'uuid',
+            title: 'Id'
+        },
+        owner_id: {
+            type: 'string',
+            format: 'uuid',
+            title: 'Owner Id'
+        },
+        citations: {
+            items: {
+                additionalProperties: true,
+                type: 'object'
+            },
+            type: 'array',
+            title: 'Citations'
+        },
+        turns: {
+            items: {
+                additionalProperties: true,
+                type: 'object'
+            },
+            type: 'array',
+            title: 'Turns'
+        },
+        created_at: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'date-time'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Created At'
+        },
+        updated_at: {
+            anyOf: [
+                {
+                    type: 'string',
+                    format: 'date-time'
+                },
+                {
+                    type: 'null'
+                }
+            ],
+            title: 'Updated At'
+        }
+    },
+    type: 'object',
+    required: ['title', 'id', 'owner_id'],
+    title: 'ResearchSessionPublic'
+} as const;
+
+export const ResearchSessionUpdateSchema = {
+    properties: {
+        title: {
+            type: 'string',
+            maxLength: 255,
+            minLength: 1,
+            title: 'Title'
+        }
+    },
+    type: 'object',
+    required: ['title'],
+    title: 'ResearchSessionUpdate'
+} as const;
+
+export const ResearchSessionsPublicSchema = {
+    properties: {
+        data: {
+            items: {
+                '$ref': '#/components/schemas/ResearchSessionPublic'
+            },
+            type: 'array',
+            title: 'Data'
+        },
+        count: {
+            type: 'integer',
+            title: 'Count'
+        }
+    },
+    type: 'object',
+    required: ['data', 'count'],
+    title: 'ResearchSessionsPublic'
+} as const;
+
 export const TokenSchema = {
     properties: {
         access_token: {

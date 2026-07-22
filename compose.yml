@@ -88,6 +88,8 @@ services:
         restart: true
       prestart:
         condition: service_completed_successfully
+      searxng:
+        condition: service_healthy
     env_file:
       - .env
     environment:
@@ -108,6 +110,17 @@ services:
       - POSTGRES_USER=${POSTGRES_USER?Variable not set}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD?Variable not set}
       - SENTRY_DSN=${SENTRY_DSN}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
+      - SEARXNG_URL=http://searxng:8080
+      - RESEARCH_SETTINGS_PATH=config/research_settings.yaml
+      - RESEARCH_CACHE_DIR=/app/cache
+      - RESEARCH_SESSIONS_DIR=/app/sessions
+      - RESEARCH_MEMORY_ENABLED=${RESEARCH_MEMORY_ENABLED:-false}
+      - RESEARCH_SKILLS_ENABLED=${RESEARCH_SKILLS_ENABLED:-false}
+
+    volumes:
+      - research-cache:/app/cache
+      - research-sessions:/app/sessions
 
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/utils/health-check/"]
@@ -165,8 +178,49 @@ services:
 
       # Enable redirection for HTTP and HTTPS
       - traefik.http.routers.${STACK_NAME?Variable not set}-frontend-http.middlewares=https-redirect
+
+  searxng:
+    image: docker.io/searxng/searxng:latest
+    restart: always
+    depends_on:
+      searxng-valkey:
+        condition: service_healthy
+    networks:
+      - default
+    environment:
+      SEARXNG_PORT: "8080"
+      SEARXNG_BIND_ADDRESS: "0.0.0.0"
+      SEARXNG_SECRET: ${SEARXNG_SECRET:-change-me-to-a-random-string}
+    volumes:
+      - ./searxng/core-config/:/etc/searxng/
+      - searxng-data:/var/cache/searxng/
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8080/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  searxng-valkey:
+    image: docker.io/valkey/valkey:9-alpine
+    command: valkey-server --save 30 1 --loglevel warning
+    restart: always
+    networks:
+      - default
+    volumes:
+      - searxng-valkey-data:/data/
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
 volumes:
   app-db-data:
+  research-cache:
+  research-sessions:
+  searxng-data:
+  searxng-valkey-data:
 
 networks:
   traefik-public:

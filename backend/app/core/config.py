@@ -93,6 +93,18 @@ class Settings(BaseSettings):
     FIRST_SUPERUSER: EmailStr
     FIRST_SUPERUSER_PASSWORD: str
 
+    # Deep research (DeepsearchHarness)
+    DEEPSEEK_API_KEY: str = ""
+    RESEARCH_MODEL: str = "deepseek-chat"
+    RESEARCH_BASE_URL: str = "https://api.deepseek.com"
+    SEARXNG_URL: str = "http://127.0.0.1:8081"
+    RESEARCH_SETTINGS_PATH: str = "config/research_settings.yaml"
+    RESEARCH_CACHE_DIR: str = "cache"
+    RESEARCH_SESSIONS_DIR: str = "sessions"
+    RESEARCH_MEMORY_ENABLED: bool = False
+    RESEARCH_SKILLS_ENABLED: bool = False
+    RESEARCH_SKILLS_DIR: str = "./skills"
+
     def _check_default_secret(self, var_name: str, value: str | None) -> None:
         if value == "changethis":
             message = (

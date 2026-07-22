@@ -3,7 +3,7 @@
 import type { CancelablePromise } from './core/CancelablePromise';
 import { OpenAPI } from './core/OpenAPI';
 import { request as __request } from './core/request';
-import type { ItemsReadItemsData, ItemsReadItemsResponse, ItemsCreateItemData, ItemsCreateItemResponse, ItemsReadItemData, ItemsReadItemResponse, ItemsUpdateItemData, ItemsUpdateItemResponse, ItemsDeleteItemData, ItemsDeleteItemResponse, LoginLoginAccessTokenData, LoginLoginAccessTokenResponse, LoginTestTokenResponse, LoginRecoverPasswordData, LoginRecoverPasswordResponse, LoginResetPasswordData, LoginResetPasswordResponse, LoginRecoverPasswordHtmlContentData, LoginRecoverPasswordHtmlContentResponse, PrivateCreateUserData, PrivateCreateUserResponse, UsersReadUsersData, UsersReadUsersResponse, UsersCreateUserData, UsersCreateUserResponse, UsersReadUserMeResponse, UsersDeleteUserMeResponse, UsersUpdateUserMeData, UsersUpdateUserMeResponse, UsersUpdatePasswordMeData, UsersUpdatePasswordMeResponse, UsersRegisterUserData, UsersRegisterUserResponse, UsersReadUserByIdData, UsersReadUserByIdResponse, UsersUpdateUserData, UsersUpdateUserResponse, UsersDeleteUserData, UsersDeleteUserResponse, UtilsTestEmailData, UtilsTestEmailResponse, UtilsHealthCheckResponse } from './types.gen';
+import type { ItemsReadItemsData, ItemsReadItemsResponse, ItemsCreateItemData, ItemsCreateItemResponse, ItemsReadItemData, ItemsReadItemResponse, ItemsUpdateItemData, ItemsUpdateItemResponse, ItemsDeleteItemData, ItemsDeleteItemResponse, LoginLoginAccessTokenData, LoginLoginAccessTokenResponse, LoginTestTokenResponse, LoginRecoverPasswordData, LoginRecoverPasswordResponse, LoginResetPasswordData, LoginResetPasswordResponse, LoginRecoverPasswordHtmlContentData, LoginRecoverPasswordHtmlContentResponse, PrivateCreateUserData, PrivateCreateUserResponse, ResearchResearchHealthResponse, ResearchResearchConfigResponse, ResearchListSessionsData, ResearchListSessionsResponse, ResearchUpdateSessionData, ResearchUpdateSessionResponse, ResearchReadSessionData, ResearchReadSessionResponse, ResearchRemoveSessionData, ResearchRemoveSessionResponse, ResearchExportDocxData, ResearchExportDocxResponse, UsersReadUsersData, UsersReadUsersResponse, UsersCreateUserData, UsersCreateUserResponse, UsersReadUserMeResponse, UsersDeleteUserMeResponse, UsersUpdateUserMeData, UsersUpdateUserMeResponse, UsersUpdatePasswordMeData, UsersUpdatePasswordMeResponse, UsersRegisterUserData, UsersRegisterUserResponse, UsersReadUserByIdData, UsersReadUserByIdResponse, UsersUpdateUserData, UsersUpdateUserResponse, UsersDeleteUserData, UsersDeleteUserResponse, UtilsTestEmailData, UtilsTestEmailResponse, UtilsHealthCheckResponse } from './types.gen';
 
 export class ItemsService {
     /**
@@ -230,6 +230,139 @@ export class PrivateService {
             mediaType: 'application/json',
             errors: {
                 422: 'Validation Error'
+            }
+        });
+    }
+}
+
+export class ResearchService {
+    /**
+     * Research Health
+     * @returns ResearchHealth Successful Response
+     * @throws ApiError
+     */
+    public static researchHealth(): CancelablePromise<ResearchResearchHealthResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/research/health'
+        });
+    }
+    
+    /**
+     * Research Config
+     * @returns ResearchConfig Successful Response
+     * @throws ApiError
+     */
+    public static researchConfig(): CancelablePromise<ResearchResearchConfigResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/research/config'
+        });
+    }
+    
+    /**
+     * List Sessions
+     * @param data The data for the request.
+     * @param data.skip
+     * @param data.limit
+     * @param data.q
+     * @returns ResearchSessionsPublic Successful Response
+     * @throws ApiError
+     */
+    public static listSessions(data: ResearchListSessionsData = {}): CancelablePromise<ResearchListSessionsResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/research/sessions',
+            query: {
+                skip: data.skip,
+                limit: data.limit,
+                q: data.q
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Update Session
+     * @param data The data for the request.
+     * @param data.sessionId
+     * @param data.requestBody
+     * @returns ResearchSessionPublic Successful Response
+     * @throws ApiError
+     */
+    public static updateSession(data: ResearchUpdateSessionData): CancelablePromise<ResearchUpdateSessionResponse> {
+        return __request(OpenAPI, {
+            method: 'PATCH',
+            url: '/api/v1/research/sessions/{session_id}',
+            path: {
+                session_id: data.sessionId
+            },
+            body: data.requestBody,
+            mediaType: 'application/json',
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Read Session
+     * @param data The data for the request.
+     * @param data.sessionId
+     * @returns ResearchSessionPublic Successful Response
+     * @throws ApiError
+     */
+    public static readSession(data: ResearchReadSessionData): CancelablePromise<ResearchReadSessionResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/research/sessions/{session_id}',
+            path: {
+                session_id: data.sessionId
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Remove Session
+     * @param data The data for the request.
+     * @param data.sessionId
+     * @returns boolean Successful Response
+     * @throws ApiError
+     */
+    public static removeSession(data: ResearchRemoveSessionData): CancelablePromise<ResearchRemoveSessionResponse> {
+        return __request(OpenAPI, {
+            method: 'DELETE',
+            url: '/api/v1/research/sessions/{session_id}',
+            path: {
+                session_id: data.sessionId
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Export Docx
+     * @param data The data for the request.
+     * @param data.requestBody
+     * @returns binary DOCX file download
+     * @throws ApiError
+     */
+    public static exportDocx(data: ResearchExportDocxData): CancelablePromise<ResearchExportDocxResponse> {
+        return __request(OpenAPI, {
+            method: 'POST',
+            url: '/api/v1/research/export/docx',
+            body: data.requestBody,
+            mediaType: 'application/json',
+            errors: {
+                422: 'Validation Error',
+                501: 'DOCX export not installed'
             }
         });
     }
